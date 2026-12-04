@@ -1,26 +1,32 @@
 <!DOCTYPE html>
 <html lang="ja">
 <head>
-<meta name="robots" content="noindex, nofollow">
 <meta charset="UTF-8">
+<meta name="robots" content="noindex, nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>RENOTECH｜名古屋の建築設計事務所 — 暮らしの価値を、建築から。</title>
 <meta name="description" content="名古屋・栄の建築設計事務所リノテック。注文住宅・リノベーション・店舗の設計から、土地探し・不動産・土地活用まで住まいづくりをトータルにサポートします。">
 <meta property="og:title" content="RENOTECH｜暮らしの価値を、建築から。">
 <meta property="og:type" content="website">
-<meta property="og:image" content="images/hero.jpg">
+<meta property="og:image" content="images/hero-1.jpg">
 <meta name="theme-color" content="#2F3A36">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400&family=Noto+Sans+JP:wght@400;500&family=Noto+Serif+JP:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="preload" as="image" href="images/hero.jpg">
+<link rel="preload" as="image" href="images/hero-1.jpg">
 <link rel="stylesheet" href="css/style.css">
+<script>try{if(!sessionStorage.getItem("rtLoaded")&&!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("is-loading")}catch(e){}</script>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"HomeAndConstructionBusiness","name":"株式会社リノテック（RENOTECH）","telephone":"052-123-4567","email":"info@renotech-archi.jp","foundingDate":"2014-04-01","address":{"@type":"PostalAddress","postalCode":"460-0008","addressRegion":"愛知県","addressLocality":"名古屋市中区","streetAddress":"栄3丁目15-27 サンライズ栄ビル6F","addressCountry":"JP"}}
 </script>
 </head>
 <body>
 <a class="skip" href="#main">本文へスキップ</a>
+<div class="loader" id="loader" aria-hidden="true">
+  <svg class="loader__mark" viewBox="0 0 34 24"><path d="M1 23V10.5L10.5 1.5 20 10.5V23M20 23V15.5l6.5-6 6.5 6V23" fill="none" stroke="currentColor" stroke-width="1" stroke-linejoin="round" pathLength="1"/></svg>
+  <p class="loader__text">RENOTECH</p>
+</div>
+<div class="cursor" id="cursor" aria-hidden="true"><span>ドラッグ</span></div>
 
 <!-- ============ Header ============ -->
 <header class="header" id="header">
@@ -40,7 +46,7 @@
 
 <!-- ============ Global menu ============ -->
 <div class="gnav" id="gnav" aria-hidden="true">
-  <div class="gnav__visual" aria-hidden="true"><img src="images/hero.jpg" alt=""></div>
+  <div class="gnav__visual" aria-hidden="true"><img src="images/hero-1.jpg" alt=""></div>
   <div class="gnav__panel">
     <a href="#top" class="logo gnav__logo" aria-label="RENOTECH トップへ"><svg class="logo__mark" viewBox="0 0 34 24" aria-hidden="true"><path d="M1 23V10.5L10.5 1.5 20 10.5V23M20 23V15.5l6.5-6 6.5 6V23" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg><span class="logo__text">RENOTECH</span></a>
     <nav class="gnav__nav" aria-label="グローバルナビゲーション">
@@ -50,6 +56,7 @@
           <a class="sitemap__h" href="#about">私たちについて</a>
           <ul>
             <li><a href="#concept">コンセプト</a></li>
+            <li><a href="#blueprint">設計から完成まで</a></li>
             <li><a href="#about">事務所紹介</a></li>
             <li><a href="#company">会社概要</a></li>
             <li><a href="#company">アクセス</a></li>
@@ -59,7 +66,6 @@
           <a class="sitemap__h" href="#process">設計の流れ</a>
           <ul>
             <li><a href="#process">家づくりの流れ</a></li>
-            <li><a href="#reasons">選ばれる理由</a></li>
             <li><a href="#">よくある質問</a></li>
           </ul>
           <a class="sitemap__h" href="#news">お知らせ</a>
@@ -77,46 +83,84 @@
 
 <main id="main">
 <!-- ============ 1. Hero ============ -->
-<section class="hero" id="top">
-  <div class="hero__media"><img src="images/hero.jpg" alt="夕暮れに灯りがともる、木とガラスの二階建て住宅" fetchpriority="high"></div>
+<section class="hero" id="top" data-hero-slider>
+  <div class="hero__media">
+    <img class="hero__slide hero__slide--1 is-active" src="images/hero-1.jpg" alt="夕暮れに灯りがともる、木とガラスの二階建て住宅" fetchpriority="high" data-title="光が巡る家" data-meta="戸建住宅｜名古屋市千種区">
+    <img class="hero__slide hero__slide--2" src="images/hero-2.jpg" alt="大きな窓から光が入る、開放的なリビング" loading="lazy" data-title="空間を感じられる家" data-meta="リノベーション｜名古屋市昭和区">
+    <img class="hero__slide hero__slide--3" src="images/hero-3.jpg" alt="片流れ屋根と木の外壁が特徴的な住宅外観" loading="lazy" data-title="片流れ屋根の家" data-meta="戸建住宅｜長久手市">
+  </div>
   <div class="hero__body">
     <p class="hero__lead" data-hero>土地探しから設計まで。<br>住まいづくりをトータルにサポートします。</p>
     <h1 class="hero__title"><span class="line"><span data-hero>暮らしの価値を、</span></span><span class="line"><span data-hero>建築から。</span></span></h1>
   </div>
-  <a href="#concept" class="hero__scroll" aria-label="下へスクロール"><span>Scroll</span></a>
+  <div class="hero__caption" data-hero-cap>
+    <p class="hero__work" aria-live="polite"><span data-hero-meta>戸建住宅｜名古屋市千種区</span><strong data-hero-title>光が巡る家</strong></p>
+    <div class="hero__pager">
+      <span data-hero-idx>01</span>
+      <div class="hero__dots">
+        <button class="hero__dot" type="button" aria-label="1枚目の写真"><b></b></button>
+        <button class="hero__dot" type="button" aria-label="2枚目の写真"><b></b></button>
+        <button class="hero__dot" type="button" aria-label="3枚目の写真"><b></b></button>
+      </div>
+      <span>03</span>
+    </div>
+  </div>
+  <a href="#concept" class="hero__scroll" aria-label="下へスクロール"><span>SCROLL</span></a>
 </section>
 
 <!-- ============ 2. Concept ============ -->
 <section class="concept" id="concept">
-  <figure class="concept__img concept__img--a" data-reveal-img><img src="images/concept-living.jpg" alt="グリーンのソファと木の家具が並ぶ明るいリビング" loading="lazy"></figure>
-  <figure class="concept__img concept__img--b" data-reveal-img><img src="images/concept-blue.jpg" alt="ブルーの壁と丸いローテーブルのある居間" loading="lazy"></figure>
-  <figure class="concept__img concept__img--c" data-reveal-img><img src="images/concept-house.jpg" alt="片流れ屋根と木の外壁が特徴的な住宅外観" loading="lazy"></figure>
-  <div class="concept__body">
-    <h2 class="concept__title" data-fade>暮らしに寄り添う建築を。</h2>
-    <div class="concept__text" data-fade>
-      <p>建築は、<br>単に建物をつくることではなく、</p>
-      <p>そこに暮らす人の時間や体験を<br>つくるものだと考えています。</p>
-      <p>光や風、周囲の環境、<br>そして住む人のライフスタイルを丁寧に読み取り、<br>長く愛される住まいを設計します。</p>
+  <div class="concept__inner wrap">
+    <figure class="concept__img concept__img--a" data-reveal-img><img src="images/concept-living.jpg" alt="グリーンのソファと木の家具が並ぶ明るいリビング" loading="lazy"></figure>
+    <figure class="concept__img concept__img--b" data-reveal-img><img src="images/concept-blue.jpg" alt="ブルーの壁と丸いローテーブルのある居間" loading="lazy"></figure>
+    <figure class="concept__img concept__img--c" data-reveal-img><img src="images/concept-house.jpg" alt="片流れ屋根と木の外壁が特徴的な住宅外観" loading="lazy"></figure>
+    <div class="concept__body">
+      <h2 class="concept__title" data-fade>暮らしに寄り添う建築を。</h2>
+      <div class="concept__text" data-fade>
+        <p>建築は、<br>単に建物をつくることではなく、</p>
+        <p>そこに暮らす人の時間や体験を<br>つくるものだと考えています。</p>
+        <p>光や風、周囲の環境、<br>そして住む人のライフスタイルを丁寧に読み取り、<br>長く愛される住まいを設計します。</p>
+      </div>
+      <a href="#about" class="more more--light" data-fade>詳細を見る<span class="arrow-circle"><i></i></span></a>
     </div>
-    <a href="#about" class="more more--light" data-fade>詳細を見る<span class="arrow-circle"><i></i></span></a>
+  </div>
+</section>
+
+<!-- ============ 2.5 Blueprint — 設計から完成まで（WebGL 3D） ============ -->
+<section class="bp" id="blueprint" data-blueprint aria-labelledby="bpTitle">
+  <div class="bp__sticky">
+    <canvas id="houseGL" class="bp__gl" aria-hidden="true"></canvas>
+    <div class="bp__labels" aria-hidden="true"></div>
+    <div class="bp__scrim" aria-hidden="true"></div>
+    <figure class="bp__photo" role="img" aria-label="完成した住宅「光が巡る家」の夕景">
+      <figcaption><span>完成</span>光が巡る家｜名古屋市千種区・延床 約45坪</figcaption>
+    </figure>
+    <img class="bp__fallback" src="images/finale.jpg" alt="完成した住宅「光が巡る家」の夕景" loading="lazy">
+    <div class="bp__head">
+      <h2 class="bp__title" id="bpTitle">一本の線から、<br>暮らしの灯りまで。</h2>
+      <p class="bp__lead">実際の住まい「光が巡る家」が、<br>敷地の読み取りから完成するまでの流れです。</p>
+    </div>
+    <ol class="bp__steps">
+      <li data-bp-step class="is-active"><span class="bp__num">01 / 06</span><h3>敷地を読む</h3><p>南側に幅6mの道路がある約64坪の敷地。隣家との距離、冬の低い日差しの入り方を確かめます。</p></li>
+      <li data-bp-step><span class="bp__num">02 / 06</span><h3>間取りを描く</h3><p>1階は南に開いたLDK22帖と和室。玄関から水まわり、キッチンへと回れる家事動線にまとめます。</p></li>
+      <li data-bp-step><span class="bp__num">03 / 06</span><h3>骨組みを組む</h3><p>ベタ基礎の上に、910mmの尺モジュールで柱と梁を組み、2階の床と深い軒の垂木を架けます。</p></li>
+      <li data-bp-step><span class="bp__num">04 / 06</span><h3>外観をまとう</h3><p>1階は木の板張りと大開口。2階のバルコニーを張り出し、大きな窓の上に深い庇をつくります。</p></li>
+      <li data-bp-step><span class="bp__num">05 / 06</span><h3>灯りがともる</h3><p>夕方、木の軒裏とガラス越しの灯りが、街並みの中に穏やかに浮かび上がります。</p></li>
+      <li data-bp-step><span class="bp__num">06 / 06</span><h3>完成</h3><p>図面に引いた一本の線が、家族が帰ってくる場所になりました。</p></li>
+    </ol>
+    <div class="bp__meter" aria-hidden="true"><b></b></div>
   </div>
 </section>
 
 <!-- ============ 3. Works ============ -->
 <section class="works sec" id="works">
-  <div class="sec__head">
-    <h2 class="sec__title" data-fade>施工事例</h2>
-    <p class="sec__lead" data-fade>これまでに手がけた建築プロジェクトをご紹介します。<br>暮らしに寄り添う空間をご覧ください。</p>
-  </div>
-  <div class="slider" data-slider>
-    <div class="slider__ctrl wrap">
-      <p class="slider__count" aria-live="polite"><span data-current>01</span> / <span data-total>07</span></p>
-      <div class="slider__btns">
-        <button class="arrow-btn arrow-btn--prev" data-prev aria-label="前の事例"><i></i></button>
-        <button class="arrow-btn" data-next aria-label="次の事例"><i></i></button>
-      </div>
+  <div class="wrap">
+    <div class="sec__head">
+      <h2 class="sec__title" data-fade>施工事例</h2>
+      <p class="sec__lead" data-fade>これまでに手がけた建築プロジェクトをご紹介します。<br>暮らしに寄り添う空間をご覧ください。</p>
     </div>
-    <ul class="slider__track" data-track tabindex="0" aria-label="施工事例一覧（横にスクロールできます）">
+    <div class="slider" data-slider>
+      <ul class="slider__track" data-track tabindex="0" aria-label="施工事例一覧（横にスクロールできます）">
       <li class="work"><a href="#">
         <figure class="work__img"><img src="images/works-01.jpg" alt="" loading="lazy"></figure>
         <p class="work__tag">戸建住宅｜名古屋市千種区</p>
@@ -153,88 +197,110 @@
         <h3 class="work__title">緑と過ごすカフェ</h3>
         <p class="work__text">高い天井と吊り棚が印象的な、長居したくなる小さな店舗。</p>
       </a></li>
-      <li class="work"><a href="#">
-        <figure class="work__img"><img src="images/concept-house.jpg" alt="" loading="lazy"></figure>
-        <p class="work__tag">戸建住宅｜長久手市</p>
-        <h3 class="work__title">片流れ屋根の家</h3>
-        <p class="work__text">大屋根の下に、家族それぞれの居場所をゆるやかに配置した住まい。</p>
-      </a></li>
-    </ul>
+      </ul>
+      <div class="slider__foot">
+        <div class="slider__progress" aria-hidden="true"><b></b></div>
+        <p class="slider__count" aria-live="polite"><span data-current>01</span> / <span data-total>06</span></p>
+        <div class="slider__btns">
+          <button class="arrow-btn arrow-btn--prev" data-prev aria-label="前の事例"><i></i></button>
+          <button class="arrow-btn" data-next aria-label="次の事例"><i></i></button>
+        </div>
+      </div>
+    </div>
+    <div class="center"><a href="#" class="more" data-fade>一覧を見る<span class="arrow-circle"><i></i></span></a></div>
   </div>
-  <div class="center"><a href="#" class="more" data-fade>一覧を見る<span class="arrow-circle"><i></i></span></a></div>
 </section>
 
 <!-- ============ 4. About ============ -->
 <section class="about sec" id="about">
-  <div class="sec__head">
-    <h2 class="sec__title" data-fade>私たちについて</h2>
-    <p class="sec__lead" data-fade>私たちは名古屋を拠点に活動する建築設計事務所です。<br>住宅を中心に、リノベーションや店舗など、さまざまな建築の設計に取り組んでいます。</p>
+  <div class="wrap">
+    <div class="sec__head">
+      <h2 class="sec__title" data-fade>私たちについて</h2>
+      <p class="sec__lead" data-fade>私たちは名古屋を拠点に活動する建築設計事務所です。<br>住宅を中心に、リノベーションや店舗など、さまざまな建築の設計に取り組んでいます。</p>
+    </div>
+    <div class="about__grid">
+      <figure class="about__img" data-reveal-img><img src="images/about-office.jpg" alt="窓際に大きな打ち合わせテーブルが並ぶ事務所" loading="lazy"></figure>
+      <div class="about__list">
+        <article class="about__item" data-fade>
+          <h3>建築事務所の紹介</h3>
+          <p>建築の美しさと暮らしやすさの両方を大切にし、一つひとつのプロジェクトに丁寧に向き合っています。土地や環境を読み取り、その場所にふさわしい建築を設計します。</p>
+          <a href="#company" class="more">会社概要を見る<span class="arrow-circle"><i></i></span></a>
+        </article>
+        <article class="about__item" data-fade>
+          <h3>設計体制</h3>
+          <p>設計から完成まで、建築家が一貫してプロジェクトに関わります。宅地建物取引業の免許も持ち、土地探しや売買のご相談も同じ窓口でお受けします。</p>
+          <a href="#process" class="more">設計の流れを見る<span class="arrow-circle"><i></i></span></a>
+        </article>
+        <article class="about__item" data-fade>
+          <h3>建築への取り組み</h3>
+          <p>名古屋の気候や街並みを踏まえ、素材選びや空間のバランス、光の入り方まで丁寧に考えながら、長く愛される建築を目指しています。</p>
+          <a href="#blueprint" class="more">設計の考え方を見る<span class="arrow-circle"><i></i></span></a>
+        </article>
+      </div>
+    </div>
   </div>
-
-  <article class="about-row about-row--1">
-    <figure class="about-row__main" data-reveal-img><img src="images/about-office.jpg" alt="窓際の大きな打ち合わせテーブルがある事務所" loading="lazy"></figure>
-    <div class="about-row__body" data-fade>
-      <h3 class="about-row__title">建築事務所の紹介</h3>
-      <p>建築の美しさと暮らしやすさの両方を大切にし、一つひとつのプロジェクトに丁寧に向き合っています。土地や環境を読み取り、その場所にふさわしい建築を設計します。</p>
-      <a href="#company" class="more">詳細を見る<span class="arrow-circle"><i></i></span></a>
-    </div>
-    <figure class="about-row__sub" data-reveal-img><img src="images/about-studio.jpg" alt="木の天井が続く明るいスタジオ" loading="lazy"></figure>
-  </article>
-
-  <article class="about-row about-row--2">
-    <figure class="about-row__main" data-reveal-img><img src="images/about-plan.jpg" alt="図面とペン" loading="lazy"></figure>
-    <div class="about-row__body" data-fade>
-      <h3 class="about-row__title">設計体制</h3>
-      <p>設計から完成まで、建築家が一貫してプロジェクトに関わります。お客様との対話を重ねながら、細部までこだわった住まいづくりを進めます。</p>
-      <a href="#process" class="more">詳細を見る<span class="arrow-circle"><i></i></span></a>
-    </div>
-  </article>
-
-  <article class="about-row about-row--3">
-    <div class="about-row__body" data-fade>
-      <h3 class="about-row__title">建築への取り組み</h3>
-      <p>私たちは、長く愛される建築を目指しています。素材選びや空間のバランス、光の入り方など、細部まで丁寧に考えながら設計を行っています。</p>
-      <a href="#reasons" class="more">詳細を見る<span class="arrow-circle"><i></i></span></a>
-    </div>
-    <div class="about-row__stack">
-      <figure data-reveal-img><img src="images/about-model.jpg" alt="図面の上に置かれた住宅模型" loading="lazy"></figure>
-      <figure data-reveal-img><img src="images/about-staff.jpg" alt="現場で窓まわりを確認するスタッフ" loading="lazy"></figure>
-    </div>
-  </article>
-</section>
-
-<!-- ============ 4.5 Reasons (追加) ============ -->
-<section class="reasons sec" id="reasons">
-  <div class="sec__head">
-    <h2 class="sec__title" data-fade>選ばれる理由</h2>
-    <p class="sec__lead" data-fade>設計事務所として、そして地域のパートナーとして。<br>リノテックが大切にしている4つのことです。</p>
-  </div>
-  <ul class="reasons__list wrap">
-    <li data-fade><h3>暮らしに寄り添う設計</h3><p>生活スタイルや将来の変化を見据え、動線・採光・素材まで丁寧に設計します。日常が心地よくなる空間をつくります。</p></li>
-    <li data-fade><h3>設計事務所ならではのデザイン力</h3><p>建物の佇まい、空間の広がり、光の取り込み方まで意匠を考え抜き、シンプルで飽きのこない住まいを提案します。</p></li>
-    <li data-fade><h3>地域に根ざした設計</h3><p>名古屋エリアの気候や街並みを踏まえ、土地の特徴を活かした、地域と調和する建築を設計します。</p></li>
-    <li data-fade><h3>土地・不動産までワンストップ</h3><p>宅地建物取引業の免許を持ち、土地探しや売買・仲介、土地活用のご相談まで、設計と同じ窓口でお受けします。</p></li>
-  </ul>
 </section>
 
 <!-- ============ 5. Process ============ -->
 <section class="process sec" id="process">
-  <div class="sec__head">
-    <h2 class="sec__title" data-fade>設計の流れ</h2>
-    <p class="sec__lead" data-fade>家づくりは、お客様と設計者が一緒に進めていくプロセスです。<br>ご相談から完成まで、丁寧にサポートします。</p>
+  <div class="wrap">
+    <div class="sec__head">
+      <h2 class="sec__title" data-fade>設計の流れ</h2>
+      <p class="sec__lead" data-fade>家づくりは、お客様と設計者が一緒に進めていくプロセスです。<br>ご相談から完成まで、丁寧にサポートします。</p>
+    </div>
+    <div class="process__grid" data-process>
+      <div class="process__media" aria-hidden="true">
+        <figure class="is-active" data-process-fig><img src="images/process-01.jpg" alt="打ち合わせスペースのある明るい事務所" loading="lazy"><figcaption>STEP 01</figcaption></figure>
+        <figure data-process-fig><img src="images/process-02.jpg" alt="大きなテーブルでお話を伺う打ち合わせ室" loading="lazy"><figcaption>STEP 02</figcaption></figure>
+        <figure data-process-fig><img src="images/process-03.jpg" alt="図面の上に置かれた住宅模型" loading="lazy"><figcaption>STEP 03</figcaption></figure>
+        <figure data-process-fig><img src="images/process-04.jpg" alt="図面とペン" loading="lazy"><figcaption>STEP 04</figcaption></figure>
+        <figure data-process-fig><img src="images/process-05.jpg" alt="現場で窓まわりを確認するスタッフ" loading="lazy"><figcaption>STEP 05</figcaption></figure>
+      </div>
+      <ol class="process__list">
+        <li class="process__item is-active" data-process-item>
+          <button class="process__tab" type="button" aria-expanded="true" aria-controls="pp01" id="pt01"><span class="process__num">01</span><span class="process__name">ご相談</span><span class="process__icon" aria-hidden="true"></span></button>
+          <div class="process__panel" id="pp01" role="region" aria-labelledby="pt01"><div>
+            <figure class="process__thumb"><img src="images/process-01.jpg" alt="" loading="lazy"></figure>
+            <p>住まいづくりに関するご希望やお悩みをお聞きします。土地や予算、ライフスタイルなどについてお気軽にご相談ください。</p>
+          </div></div>
+        </li>
+        <li class="process__item" data-process-item>
+          <button class="process__tab" type="button" aria-expanded="false" aria-controls="pp02" id="pt02"><span class="process__num">02</span><span class="process__name">ヒアリング</span><span class="process__icon" aria-hidden="true"></span></button>
+          <div class="process__panel" id="pp02" role="region" aria-labelledby="pt02"><div>
+            <figure class="process__thumb"><img src="images/process-02.jpg" alt="" loading="lazy"></figure>
+            <p>ご家族の暮らし方や理想の住まいについて、より詳しくお話を伺います。敷地条件や周辺環境についても調査を行います。</p>
+          </div></div>
+        </li>
+        <li class="process__item" data-process-item>
+          <button class="process__tab" type="button" aria-expanded="false" aria-controls="pp03" id="pt03"><span class="process__num">03</span><span class="process__name">設計提案</span><span class="process__icon" aria-hidden="true"></span></button>
+          <div class="process__panel" id="pp03" role="region" aria-labelledby="pt03"><div>
+            <figure class="process__thumb"><img src="images/process-03.jpg" alt="" loading="lazy"></figure>
+            <p>ヒアリング内容をもとに、プランやコンセプトをまとめた設計案をご提案します。模型や図面を使いながら、空間のイメージを共有します。</p>
+          </div></div>
+        </li>
+        <li class="process__item" data-process-item>
+          <button class="process__tab" type="button" aria-expanded="false" aria-controls="pp04" id="pt04"><span class="process__num">04</span><span class="process__name">実施設計</span><span class="process__icon" aria-hidden="true"></span></button>
+          <div class="process__panel" id="pp04" role="region" aria-labelledby="pt04"><div>
+            <figure class="process__thumb"><img src="images/process-04.jpg" alt="" loading="lazy"></figure>
+            <p>設計内容をもとに、施工のための詳細な図面を作成します。素材や設備など、具体的な仕様も決定していきます。</p>
+          </div></div>
+        </li>
+        <li class="process__item" data-process-item>
+          <button class="process__tab" type="button" aria-expanded="false" aria-controls="pp05" id="pt05"><span class="process__num">05</span><span class="process__name">施工監理</span><span class="process__icon" aria-hidden="true"></span></button>
+          <div class="process__panel" id="pp05" role="region" aria-labelledby="pt05"><div>
+            <figure class="process__thumb"><img src="images/process-05.jpg" alt="" loading="lazy"></figure>
+            <p>工事が設計図どおりに進んでいるかを確認し、完成まで品質を管理します。現場と連携しながら、理想の住まいを実現します。</p>
+          </div></div>
+        </li>
+      </ol>
+    </div>
+    <div class="center"><a href="#contact" class="more more--light" data-fade>まずは無料で相談する<span class="arrow-circle"><i></i></span></a></div>
   </div>
-  <ol class="steps wrap">
-    <li class="step" data-step><span class="step__num">01</span><h3 class="step__title">ご相談</h3><p>住まいづくりに関するご希望やお悩みをお聞きします。土地や予算、ライフスタイルなどについてお気軽にご相談ください。</p></li>
-    <li class="step" data-step><span class="step__num">02</span><h3 class="step__title">ヒアリング</h3><p>ご家族の暮らし方や理想の住まいについて、より詳しくお話を伺います。敷地条件や周辺環境についても調査を行います。</p></li>
-    <li class="step" data-step><span class="step__num">03</span><h3 class="step__title">設計提案</h3><p>ヒアリング内容をもとに、プランやコンセプトをまとめた設計案をご提案します。模型や図面を使いながら、空間のイメージを共有します。</p></li>
-    <li class="step" data-step><span class="step__num">04</span><h3 class="step__title">実施設計</h3><p>設計内容をもとに、施工のための詳細な図面を作成します。素材や設備など、具体的な仕様も決定していきます。</p></li>
-    <li class="step" data-step><span class="step__num">05</span><h3 class="step__title">施工監理</h3><p>工事が設計図通りに進んでいるかを確認し、完成まで品質を管理します。現場と連携しながら、理想の住まいを実現します。</p></li>
-  </ol>
-  <div class="center"><a href="#contact" class="more more--light" data-fade>まずは無料で相談する<span class="arrow-circle"><i></i></span></a></div>
 </section>
 
 <!-- ============ 6. News / Blog ============ -->
 <section class="info" id="news">
+ <div class="wrap info__grid">
   <div class="info__col">
     <h2 class="info__title" data-fade>お知らせ</h2>
     <ul class="post-list">
@@ -263,12 +329,14 @@
     </ul>
     <a href="#" class="more more--right">一覧を見る<span class="arrow-circle"><i></i></span></a>
   </div>
+ </div>
 </section>
 
 <!-- ============ 7. Contact ============ -->
 <section class="cta" id="contact" aria-label="お問い合わせ・資料請求">
+ <div class="wrap cta__grid">
   <a href="#" class="cta__panel">
-    <img src="images/cta-contact.jpg" alt="" loading="lazy">
+    <img src="images/news-01.jpg" alt="" loading="lazy">
     <div class="cta__body">
       <h2 class="cta__title">お問い合わせフォーム</h2>
       <p>住まいづくりや設計に関するご相談など、<br>お気軽にお問い合わせください。</p>
@@ -288,12 +356,13 @@
     <a href="tel:0521234567">052-123-4567</a>
     <p class="cta__hours">受付 9:00–18:00（水曜定休）</p>
   </div>
+ </div>
 </section>
 </main>
 
 <!-- ============ Footer ============ -->
 <footer class="footer" id="company">
-  <div class="footer__inner">
+  <div class="footer__inner wrap">
     <div class="footer__info">
       <a href="#top" class="logo logo--lg" aria-label="RENOTECH トップへ">
         <svg class="logo__mark" viewBox="0 0 34 24" aria-hidden="true"><path d="M1 23V10.5L10.5 1.5 20 10.5V23M20 23V15.5l6.5-6 6.5 6V23" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
@@ -327,11 +396,12 @@
       </ul>
     </nav>
   </div>
-  <div class="footer__bottom">
+  <div class="footer__bottom wrap">
     <a href="#">プライバシーポリシー</a>
     <small>© 2026 Renotech Real Estate &amp; Architecture Co., Ltd. All Rights Reserved.</small>
   </div>
 </footer>
+<p class="pf-notice" style="margin:0;padding:14px 16px 18px;text-align:center;font:12px/1.6 'Noto Sans JP',sans-serif;color:#777;background:#f4f4f2;">※ このサイトはポートフォリオ用に制作した架空のサイトです。実在の企業・団体・商品とは関係ありません。</p>
 
 <!-- SP固定CTA（追加） -->
 <div class="sp-bar" id="spBar">
@@ -342,7 +412,10 @@
 <script src="js/vendor/gsap.min.js" defer></script>
 <script src="js/vendor/ScrollTrigger.min.js" defer></script>
 <script src="js/vendor/lenis.min.js" defer></script>
+<script src="js/vendor/three.min.js" defer></script>
+<script src="js/webgl.js" defer></script>
+<script src="js/finale.js" defer></script>
+<script src="js/house.js" defer></script>
 <script src="js/main.js" defer></script>
-<p class="pf-notice" style="margin:0;padding:14px 16px 18px;text-align:center;font:12px/1.6 'Noto Sans JP',sans-serif;color:#777;background:#f4f4f2;">※ このサイトはポートフォリオ用に制作した架空のサイトです。実在の企業・団体・商品とは関係ありません。</p>
 </body>
 </html>
