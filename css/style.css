@@ -27,6 +27,7 @@
   --content:1200px;                                   /* 全セクション共通のコンテンツ幅 */
   --edge:max(var(--gutter), calc((100% - var(--content)) / 2)); /* 全幅要素の左右端 */
   --header-h:88px;
+  --panel-pad:clamp(28px,4.5vw,72px);   /* メニューパネルの内側余白（ロゴとCLOSEをこの線にそろえる） */
 }
 @media (max-width:767px){ :root{ --header-h:64px; } }
 
@@ -101,7 +102,9 @@ html.lenis,html.lenis body{height:auto}
 @media (hover:hover){.header__link:hover::after{transform:scaleX(1);transform-origin:left}}
 .menu-btn{position:relative;z-index:120;width:86px;height:34px;font-family:var(--serif);font-size:13px;letter-spacing:.04em;border-bottom:1px solid currentColor;border-right:1px solid currentColor;border-bottom-right-radius:10px;transition:color .4s}
 .menu-btn__label{display:block}
-body.is-menu-open .menu-btn{color:var(--text)}
+.header .menu-btn{transition:color .4s,opacity .45s .55s,visibility 0s .55s}
+body.is-menu-open .header .menu-btn{opacity:0;visibility:hidden;pointer-events:none;transition:opacity .2s,visibility 0s .2s}
+.gnav__close{position:absolute;top:calc((var(--header-h) - 34px) / 2);right:var(--panel-pad);z-index:2;color:var(--text)}
 @media (max-width:900px){.header__nav{display:none}}
 @media (max-width:767px){.logo__text{font-size:19px}.menu-btn{width:72px}}
 
@@ -111,7 +114,7 @@ body.is-menu-open .menu-btn{color:var(--text)}
 .gnav{position:fixed;inset:0;z-index:110;display:grid;grid-template-columns:1fr minmax(380px,35%);visibility:hidden;pointer-events:none}
 .gnav__visual{position:relative;overflow:hidden;opacity:0;transition:opacity .8s var(--ease-out)}
 .gnav__visual img{width:100%;height:100%;object-fit:cover;filter:brightness(.42) saturate(.8);transform:scale(1.08);transition:transform 1.4s var(--ease-out)}
-.gnav__panel{position:relative;background:var(--beige);display:flex;flex-direction:column;justify-content:space-between;padding:calc(var(--header-h) + 72px) clamp(28px,4.5vw,72px) 56px;transform:translateX(100%);transition:transform .9s var(--ease-inout);overflow-y:auto}
+.gnav__panel{position:relative;background:var(--beige);display:flex;flex-direction:column;justify-content:space-between;padding:calc(var(--header-h) + 72px) var(--panel-pad) 56px;transform:translateX(100%);transition:transform .9s var(--ease-inout);overflow-y:auto}
 .gnav.is-open{visibility:visible;pointer-events:auto}
 .gnav.is-open .gnav__visual{opacity:1}
 .gnav.is-open .gnav__visual img{transform:scale(1)}
@@ -119,7 +122,7 @@ body.is-menu-open .menu-btn{color:var(--text)}
 .gnav__nav,.gnav__cta{opacity:0;transform:translateY(16px);transition:opacity .6s,transform .8s var(--ease-out)}
 .gnav.is-open .gnav__nav{opacity:1;transform:none;transition-delay:.45s}
 .gnav.is-open .gnav__cta{opacity:1;transform:none;transition-delay:.55s}
-body.is-menu-open .header{z-index:120;color:var(--text);background:transparent;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none}
+body.is-menu-open .header{z-index:120;pointer-events:none;color:var(--text);background:transparent;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none}
 body.is-menu-open .header .header__nav{visibility:hidden}
 body.is-menu-open .header .logo{opacity:0;pointer-events:none}
 .gnav__logo{position:absolute;top:0;height:var(--header-h);display:flex;align-items:center;color:var(--text)}

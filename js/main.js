@@ -21,21 +21,22 @@
   /* ---------- Global menu ---------- */
   const btn = document.getElementById('menuBtn');
   const gnav = document.getElementById('gnav');
-  const label = btn.querySelector('.menu-btn__label');
+  const closeBtn = gnav.querySelector('.gnav__close');
   let lenis = null;
   const setMenu = (open) => {
     gnav.classList.toggle('is-open', open);
     body.classList.toggle('is-menu-open', open);
     btn.setAttribute('aria-expanded', open);
     gnav.setAttribute('aria-hidden', !open);
-    label.textContent = open ? label.dataset.close : label.dataset.open;
     if (lenis) open ? lenis.stop() : lenis.start();
     body.style.overflow = open ? 'hidden' : '';
-    if (open) gnav.querySelector('a').focus({ preventScroll: true });
+    if (open) closeBtn.focus({ preventScroll: true });
   };
   btn.addEventListener('click', () => setMenu(!gnav.classList.contains('is-open')));
+  const refocus = () => setTimeout(() => btn.focus({ preventScroll: true }), 600); // 見出しボタンが再表示されてから
+  closeBtn.addEventListener('click', () => { setMenu(false); refocus(); });
   gnav.addEventListener('click', (e) => { if (e.target.closest('a')) setMenu(false); });
-  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && gnav.classList.contains('is-open')) { setMenu(false); btn.focus(); } });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && gnav.classList.contains('is-open')) { setMenu(false); refocus(); } });
 
   /* ---------- Works slider（ネイティブ横スクロール＋ボタン＋ドラッグ） ---------- */
   document.querySelectorAll('[data-slider]').forEach((slider) => {
@@ -140,7 +141,6 @@
     items.forEach((it, k) => {
       const tab = it.querySelector('.process__tab');
       tab.addEventListener('click', () => set(k));
-      if (matchMedia('(hover:hover) and (min-width:901px)').matches) tab.addEventListener('pointerenter', () => set(k));
     });
   });
 
@@ -241,17 +241,6 @@
   // ⑥ 設計の流れ：工程が順に現れる
   gsap.fromTo('.process__item', { opacity: 0, y: dist }, { opacity: 1, y: 0, duration: 1, ease: 'expo.out', stagger: 0.08,
     scrollTrigger: { trigger: '.process__list', start: 'top 82%', once: true } });
-
-  // ⑦ 矢印ボタンは少しだけカーソルに吸い寄せられる（PCのみ）
-  if (matchMedia('(hover:hover)').matches) {
-    document.querySelectorAll('.more .arrow-circle, .arrow-btn').forEach((el) => {
-      const host = el.closest('a, button') || el;
-      const xTo = gsap.quickTo(el, 'x', { duration: .6, ease: 'elastic.out(1,0.4)' });
-      const yTo = gsap.quickTo(el, 'y', { duration: .6, ease: 'elastic.out(1,0.4)' });
-      host.addEventListener('pointermove', (e) => { const r = el.getBoundingClientRect(); xTo((e.clientX - r.left - r.width / 2) * .3); yTo((e.clientY - r.top - r.height / 2) * .3); });
-      host.addEventListener('pointerleave', () => { xTo(0); yTo(0); });
-    });
-  }
 
   window.addEventListener('load', () => ScrollTrigger.refresh());
 })();

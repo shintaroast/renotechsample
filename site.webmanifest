@@ -1,5 +1,5 @@
 {
-  "name": "RENOTECH",
+  "name": "RENOTECH｜名古屋の建築設計事務所 リノテック",
   "short_name": "RENOTECH",
   "icons": [
     {
@@ -11,15 +11,11 @@
       "src": "icon-512.png",
       "sizes": "512x512",
       "type": "image/png"
-    },
-    {
-      "src": "icon-maskable-512.png",
-      "sizes": "512x512",
-      "type": "image/png",
-      "purpose": "maskable"
     }
   ],
   "theme_color": "#2F3A36",
-  "background_color": "#2F3A36",
-  "display": "browser"
+  "background_color": "#E8E3DD",
+  "display": "standalone",
+  "start_url": "./index.html",
+  "lang": "ja"
 }
